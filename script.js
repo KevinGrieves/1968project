@@ -18,10 +18,16 @@ var mnthNum = 0;
 var dayNum = 0;
 var mnthArray = ['All', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
+var cntryArray = [];
+var finalCntryArray = [];
+
 var filterKey = 'all';	
 var fltDay = 0;
 var fltMonth = 0;
+var filterCntry = 'all';
+
 var prevDate = '';
+
 
 var map = L.map('map', {
 	worldCopyJump: true,
@@ -120,7 +126,16 @@ var sportIcon = new L.Icon({
 	iconSize:     [32, 32],
 	iconAnchor:   [16, 16]
 });
-
+var religionIcon = new L.Icon({
+	iconUrl: './icons/fluent-emoji-high-contrast--place-of-worship.png',
+	iconSize:     [32, 32],
+	iconAnchor:   [16, 16]
+});
+var politicsIcon = new L.Icon({
+	iconUrl: './icons/fluent-emoji-high-contrast--classical-building.png',
+	iconSize:     [32, 32],
+	iconAnchor:   [16, 16]
+});
 
 // Prevent default action on search form
 
@@ -155,9 +170,34 @@ var markerLayer = new L.geoJSON(eventDB, {
 console.log("Event count:" + evntCnt);
 console.log("To edit count:" + edtCnt);
 
+
+cntryArray.sort();
+finalCntryArray = cntryArray.reduce(function (acc, curr) {
+    if (!finalCntryArray.includes(curr)) {
+        finalCntryArray.push(curr);
+    }
+    
+    return finalCntryArray;
+}, []);
+
+
+
+const cntryDrpDn = document.getElementById("cntryDropDown");
+finalCntryArray.forEach(item => {
+	const li = document.createElement("li");
+	li.textContent = item;
+	li.classList.add("dropdown-item");
+	li.href = "#";
+	
+	li.setAttribute("onclick","changeCountry('" + item + "')");
+	cntryDrpDn.appendChild(li);
+})
+
+
 const cluster = L.markerClusterGroup({
 	   showCoverageOnHover: false,
-	   zoomToBoundsOnClick:false
+	   zoomToBoundsOnClick: false,
+	   maxClusterRadius: 20
 });
 cluster.addLayer(markerLayer);
 map.addLayer(cluster);
@@ -299,9 +339,18 @@ function onEachFeature(feature, layer) {
 		case "Sport":
 			layer.setIcon(sportIcon);						
 			break;
+		case "Religion":
+			layer.setIcon(religionIcon);						
+			break;
+		case "Politics":
+			layer.setIcon(politicsIcon);						
+			break;
 	};
 	
 	layer.bindTooltip(feature.properties.title);
+	
+	cntryArray.push(feature.properties.country);
+	
 	
 	// Add to list in bar... Remove?
 	const newEvent = document.createElement('a');
@@ -349,16 +398,13 @@ function onEachFeature(feature, layer) {
 			
 	};
 	
-
-	
-
-
-
-
 	if (month + 1 == feature.properties.month) {
 		eventLst.appendChild(newDate);
 		eventLst.appendChild(newEvent);
 	};
+	
+	
+	
 	
 }
 
@@ -421,7 +467,12 @@ function applyFilter(feature) {
 		};
 		if (fltMonth > 0) {
 			if (feature.properties.month != fltMonth) {
-				
+				return false;
+			}
+		};
+		
+		if (filterCntry != 'all') {
+			if (feature.properties.country != filterCntry) {
 				return false;
 			}
 		};
@@ -467,6 +518,7 @@ function refreshMap() {
 
 
 function changeKeyword(keyword) {
+	
 	filterKey = keyword;
 	if (keyword === 'all') {
 		topicBtn.innerHTML = 'Select Topic';
@@ -477,6 +529,8 @@ function changeKeyword(keyword) {
 	
 }
 
+
+
 function filterMapByMonth() {
 	if (fltmnthchk.checked == true){
 		fltMonth = month + 1;
@@ -486,185 +540,8 @@ function filterMapByMonth() {
 	refreshMap();
 }
 
-
-
-/* 
-function scrllM(event) {
-	if (event.deltaY > 0) {
-		mnthNum += 1
-	} else {
-		mnthNum -= 1};
-	chMnth(event);
-}
-
-function scrllD(event) {
-	if (event.deltaY > 0) {
-		dayNum += 1
-	} else {
-		dayNum -= 1};
-	chDay(event);
-}
-
-
-
-function changeDate(newMnth, newDay) {
-	
-	fltMonth = newMnth;
-	fltDay = newDay;
-	
+function changeCountry(cntry) {
+	filterCntry = cntry;
 	refreshMap();
-
-} */
-
-/* function chMnth(event) {
-	mnthA = mnthArray[mnthNum - 1];
-	mnthB = mnthArray[mnthNum];
-	mnthC = mnthArray[mnthNum + 1];	
-	
-	
-	if (mnthNum > 12  || mnthNum == 0)  {
-		mnthNum = 0;
-		dayNum = 0;
-		mnthA = 'Dec';
-		mnthB = 'All';
-		mnthC = 'Jan';
-		
-	} else {
-		if (mnthNum == 12 || mnthNum < 0) {
-			mnthNum = 12;
-			mnthA = 'Nov';
-			mnthB = 'Dec';
-			mnthC = 'All';
-		
-		} else {
-		if (mnthNum == 1) {
-			mnthA = 'All';
-			mnthB = 'Jan';
-			mnthC = 'Feb';
-		
-			};
-		};
-	};	
-
-	
-	// document.getElementById("monthScrl").innerHTML = '<h1>' + mnthA + '</h1><h1 class="bg-info">' + mnthB + '</h1><h1>' + mnthC + '</h1>';
-	// Create DOM with onclicks for up down
-	document.getElementById("monthScrl").innerHTML = '';
-	
-	const monthDiv = document.getElementById('monthScrl');
-	addMnth = document.createElement('button');
-	addMnth.innerText = mnthA;
-	addMnth.classList.add("btn");
-	addMnth.classList.add("btn-lg");
-	addMnth.onclick = function () {
-		mnthNum -= 1;
-		chMnth(monthDiv);
-		};
-	monthDiv.appendChild(addMnth);
-	
-	
-	addMnth = document.createElement('button');
-	addMnth.innerText = mnthB;
-	addMnth.classList.add("btn");
-	addMnth.classList.add("bg-info");
-	addMnth.classList.add("btn-lg");
-	monthDiv.appendChild(addMnth);
-	
-	
-	addMnth = document.createElement('button');
-	addMnth.innerText = mnthC;
-	addMnth.classList.add("btn");
-	addMnth.classList.add("btn-lg");
-	addMnth.onclick = function () {
-		mnthNum += 1;
-		chMnth(monthDiv);
-		};
-	monthDiv.appendChild(addMnth);
-	
-	//Handle days 
-	if (mnthNum == 0) {
-		//document.getElementById("dayScrl").innerHTML = '<button class="btn btn-lg" onclick="";>Boop</button><button class="btn btn-lg bg-info">All</button><button class="btn btn-lg" onclick="">All</button>';
-		document.getElementById("dayScrl").classList.remove("d-grid");
-		document.getElementById("dayScrl").classList.add("d-none");
-		
-	} else {
-		daysInMonth = new Date(1968, mnthNum, 0).getDate();
-		if (dayNum > daysInMonth) {dayNum = daysInMonth};
-		document.getElementById("dayScrl").classList.add("d-grid");
-		document.getElementById("dayScrl").classList.remove("d-none");
-		chDay(event);
-	};
-	changeDate(mnthNum, dayNum);
 }
-
-
-function chDay(event) {
-	
-	
-	// console.log(mnthArray[mnthNum] + ': ' + daysInMonth);
-	
-	dayA = dayNum - 1;
-	dayB = dayNum;
-	dayC = dayNum + 1;
-	 
-	if (dayNum > daysInMonth || dayNum == 0)  {
-		dayNum = 0
-		dayA = daysInMonth;
-		dayB = 'All';
-		dayC = 1;
-		
-	} else {
-	
-		if (dayNum == daysInMonth || dayNum < 0) {
-			dayNum = daysInMonth
-			dayA = daysInMonth - 1;
-			dayB = daysInMonth;
-			dayC = 'All';
-		
-		} else {
-		if (dayNum == 1) {
-			dayA = 'All';
-			dayB = 1;
-			dayC = 2;
-			};
-		};	
-	};
-	// console.log(dayNum);
-	document.getElementById("dayScrl").innerHTML = '';
-	
-	const dayDiv = document.getElementById('dayScrl');
-	addDay = document.createElement('button');
-	addDay.innerText = dayA;
-	addDay.classList.add("btn");
-	addDay.classList.add("btn-lg");
-	addDay.onclick = function () {
-		dayNum -= 1;
-		chDay(dayDiv);
-		};
-	dayDiv.appendChild(addDay);
-	
-	
-	addDay = document.createElement('button');
-	addDay.innerText = dayB;
-	addDay.classList.add("btn");
-	addDay.classList.add("bg-info");
-	addDay.classList.add("btn-lg");
-	dayDiv.appendChild(addDay);
-	
-	
-	addDay = document.createElement('button');
-	addDay.innerText = dayC;
-	addDay.classList.add("btn");
-	addDay.classList.add("btn-lg");
-	addDay.onclick = function () {
-		dayNum += 1;
-		chDay(dayDiv);
-		};
-	dayDiv.appendChild(addDay);
-	changeDate(mnthNum, dayNum);
-}
-*/
-
-
-
 
