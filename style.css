@@ -69,10 +69,10 @@ html, body, #map {
 	}
 	
 	#eventList {
-	/*	height: -moz-calc(100 - 500px);
-		height: -webkit-calc(100% - 500px);
-		height: calc(100% - 500px); */
-		height: calc(100vh - 550px);
+		
+	/*	height: -moz-calc(100vh - 550px);
+		height: -webkit-calc(100vh - 550px);
+		height: calc(100vh - 550px); */
 	}
 	
 	/* calendar */

@@ -43,99 +43,106 @@ var offcanvasElement = document.getElementById("leftnav");
 var offcanvas = new bootstrap.Offcanvas(offcanvasElement);
 
 var nukeIcon = new L.Icon({
-	iconUrl: './icons/fluent-emoji-high-contrast--radioactive.png',
+	iconUrl: './markers/fluent-emoji-high-contrast--radioactive.png',
 	iconSize:     [32, 32],
 	iconAnchor:   [16, 16]
 });
 
 var voteIcon = new L.Icon({
-	iconUrl: './icons/fluent-emoji-high-contrast--cross-mark-button.png',
+	iconUrl: './markers/fluent-emoji-high-contrast--cross-mark-button.png',
 	iconSize:     [32, 32],
 	iconAnchor:   [16, 16]
 });
 
 var techIcon = new L.Icon({
-	iconUrl: './icons/fluent-emoji-high-contrast--light-bulb.png',
+	iconUrl: './markers/fluent-emoji-high-contrast--light-bulb.png',
 	iconSize:     [32, 32],
 	iconAnchor:   [16, 16]
 });
 
 var fistIcon = new L.Icon({
-	iconUrl: './icons/fluent-emoji-high-contrast--raised-fist.png',
+	iconUrl: './markers/fluent-emoji-high-contrast--raised-fist.png',
 	iconSize:     [32, 32],
 	iconAnchor:   [16, 16]
 });
 
 var warIcon = new L.Icon({
-	iconUrl: './icons/fluent-emoji-high-contrast--crossed-swords.png',
+	iconUrl: './markers/fluent-emoji-high-contrast--crossed-swords.png',
 	iconSize:     [32, 32],
 	iconAnchor:   [16, 16]
 });
 
 var fireIcon = new L.Icon({
-	iconUrl: './icons/fluent-emoji-high-contrast--fire.png',
+	iconUrl: './markers/fluent-emoji-high-contrast--fire.png',
 	iconSize:     [32, 32],
 	iconAnchor:   [16, 16]
 });
 
 var coupIcon = new L.Icon({
-	iconUrl: './icons/fluent-emoji-high-contrast--military-helmet.png',
+	iconUrl: './markers/fluent-emoji-high-contrast--military-helmet.png',
 	iconSize:     [32, 32],
 	iconAnchor:   [16, 16]
 });
 
 var legalIcon = new L.Icon({
-	iconUrl: './icons/fluent-emoji-high-contrast--balance-scale.png',
+	iconUrl: './markers/fluent-emoji-high-contrast--balance-scale.png',
 	iconSize:     [32, 32],
 	iconAnchor:   [16, 16]
 });
 
 var musicIcon = new L.Icon({
-	iconUrl: './icons/fluent-emoji-high-contrast--musical-note.png',
+	iconUrl: './markers/fluent-emoji-high-contrast--musical-note.png',
 	iconSize:     [32, 32],
 	iconAnchor:   [16, 16]
 });
 
 var crimeIcon = new L.Icon({
-	iconUrl: './icons/fluent-emoji-high-contrast--police-car-light.png',
+	iconUrl: './markers/fluent-emoji-high-contrast--police-car-light.png',
 	iconSize:     [32, 32],
 	iconAnchor:   [16, 16]
 });
 var unityIcon = new L.Icon({
-	iconUrl: './icons/fluent-emoji-high-contrast--handshake.png',
+	iconUrl: './markers/fluent-emoji-high-contrast--handshake.png',
 	iconSize:     [32, 32],
 	iconAnchor:   [16, 16]
 });
 var independenceIcon = new L.Icon({
-	iconUrl: './icons/fluent-emoji-high-contrast--broken-chain.png',
+	iconUrl: './markers/fluent-emoji-high-contrast--broken-chain.png',
 	iconSize:     [32, 32],
 	iconAnchor:   [16, 16]
 });
 var strikeIcon = new L.Icon({
-	iconUrl: './icons/fluent-emoji-high-contrast--placard.png',
+	iconUrl: './markers/fluent-emoji-high-contrast--placard.png',
 	iconSize:     [32, 32],
 	iconAnchor:   [16, 16]
 });
 var womenIcon = new L.Icon({
-	iconUrl: './icons/fluent-emoji-high-contrast--female-sign.png',
+	iconUrl: './markers/fluent-emoji-high-contrast--female-sign.png',
 	iconSize:     [32, 32],
 	iconAnchor:   [16, 16]
 });
 var sportIcon = new L.Icon({
-	iconUrl: './icons/fluent-emoji-high-contrast--soccer-ball.png',
+	iconUrl: './markers/fluent-emoji-high-contrast--soccer-ball.png',
 	iconSize:     [32, 32],
 	iconAnchor:   [16, 16]
 });
 var religionIcon = new L.Icon({
-	iconUrl: './icons/fluent-emoji-high-contrast--place-of-worship.png',
+	iconUrl: './markers/fluent-emoji-high-contrast--place-of-worship.png',
 	iconSize:     [32, 32],
 	iconAnchor:   [16, 16]
 });
 var politicsIcon = new L.Icon({
-	iconUrl: './icons/fluent-emoji-high-contrast--classical-building.png',
+	iconUrl: './markers/fluent-emoji-high-contrast--classical-building.png',
 	iconSize:     [32, 32],
 	iconAnchor:   [16, 16]
 });
+var royaltyIcon = new L.Icon({
+	iconUrl: './markers/fluent-emoji-high-contrast--crown.png',
+	iconSize:     [32, 32],
+	iconAnchor:   [16, 16]
+});
+
+
 
 // Prevent default action on search form
 
@@ -225,7 +232,12 @@ function markerClick(e) {
 	let ibHead = document.getElementById('infoBoxHead');
 	ibHead.innerHTML='<h4>' + eventTitle + '</h4>';
 	let ibBody = document.getElementById('infoBoxBody');
-	ibBody.innerHTML='<h5>' + eventDate + '</h5><h5>Location: ' + eventLoc + '</h5><div style="width:200px; line-height:50%; float:right;  margin-left:8px;"><img src="./images/' + eventImg + '" class="img-fluid" alt="' + eventAlt + '" title="' + eventAlt + '" >' + eventAttr + '</div><p>' + eventBlurb + '</p>';
+	if (clickedMarker.feature.properties.image == null) {
+			ibBody.innerHTML='<h5>' + eventDate + '</h5><h5>Location: ' + eventLoc + '</h5><div style="width:200px; line-height:50%; float:right; margin-left:8px;"></div><p>' + eventBlurb + '</p>';
+			
+		} else {
+			ibBody.innerHTML='<h5>' + eventDate + '</h5><h5>Location: ' + eventLoc + '</h5><div style="width:200px; line-height:50%; float:right; margin-left:8px;"><img src="./images/' + eventImg + '" class="img-fluid" alt="' + eventAlt + '" title="' + eventAlt + '" >' + eventAttr + '</div><p>' + eventBlurb + '</p>';
+		};
 
 	if (eventKeys.indexOf(', ') == -1) {
 		createKeylink(eventKeys)
@@ -294,7 +306,7 @@ function onEachFeature(feature, layer) {
 			};
 				
 	switch(iconKey) {
-		case "Nuclear weapons":
+		case "Nuclear Weapons":
 			layer.setIcon(nukeIcon);						
 			break;
 		case "Warfare":
@@ -345,6 +357,10 @@ function onEachFeature(feature, layer) {
 		case "Politics":
 			layer.setIcon(politicsIcon);						
 			break;
+		case "Royalty":
+			layer.setIcon(royaltyIcon);						
+			break;
+		
 	};
 	
 	layer.bindTooltip(feature.properties.title);
@@ -378,9 +394,13 @@ function onEachFeature(feature, layer) {
 		let ibHead = document.getElementById('infoBoxHead');
 		ibHead.innerHTML='<h4>' + eventTitle + '</h4>';
 		let ibBody = document.getElementById('infoBoxBody');
-		ibBody.innerHTML='<h5>' + eventDate + '</h5><h5>Location: ' + eventLoc + '</h5><div style="width:200px; line-height:50%; float:right; margin-left:8px;"><img src="./images/' + eventImg + '" class="img-fluid" alt="' + eventAlt + '" title="' + eventAlt + '" >' + eventAttr + '</div><p>' + eventBlurb + '</p>';
-		
+		if (feature.properties.image == null) {
+			ibBody.innerHTML='<h5>' + eventDate + '</h5><h5>Location: ' + eventLoc + '</h5><div style="width:200px; line-height:50%; float:right; margin-left:8px;"></div><p>' + eventBlurb + '</p>';
 			
+		} else {
+			ibBody.innerHTML='<h5>' + eventDate + '</h5><h5>Location: ' + eventLoc + '</h5><div style="width:200px; line-height:50%; float:right; margin-left:8px;"><img src="./images/' + eventImg + '" class="img-fluid" alt="' + eventAlt + '" title="' + eventAlt + '" >' + eventAttr + '</div><p>' + eventBlurb + '</p>';
+		};
+		
 		//Multi Keyword
 		if (eventKeys.indexOf(', ') == -1) {
 			createKeylink(eventKeys)
@@ -398,10 +418,10 @@ function onEachFeature(feature, layer) {
 			
 	};
 	
-	if (month + 1 == feature.properties.month) {
+//	if (month + 1 == feature.properties.month) {
 		eventLst.appendChild(newDate);
 		eventLst.appendChild(newEvent);
-	};
+//	};
 	
 	
 	
@@ -460,27 +480,27 @@ map.on('zoomend', function (e) {
 });
 
 function applyFilter(feature) {
-		if (fltDay > 0) {
-			if (feature.properties.day != fltDay) {
-				return false;
-			}
-		};
-		if (fltMonth > 0) {
-			if (feature.properties.month != fltMonth) {
-				return false;
-			}
-		};
-		
-		if (filterCntry != 'all') {
-			if (feature.properties.country != filterCntry) {
-				return false;
-			}
-		};
+	if (fltDay > 0) {
+		if (feature.properties.day != fltDay) {
+			return false;
+		}
+	};
+	if (fltMonth > 0) {
+		if (feature.properties.month != fltMonth) {
+			return false;
+		}
+	};
 	
+	if (filterCntry !== 'all') {
+		if (feature.properties.country != filterCntry) {
+			return false;
+		}
+	};
 	
 	if (filterKey !== 'all') {
 		if (feature.properties.keywords.indexOf(filterKey) == -1) return false;
 	};
+	
 	return true;
 }
 
@@ -521,11 +541,11 @@ function changeKeyword(keyword) {
 	
 	filterKey = keyword;
 	if (keyword === 'all') {
-		topicBtn.innerHTML = 'Select Topic';
-	} else  topicBtn.innerHTML = keyword;
+		topicBtn.innerHTML = '<i class="bi bi-filter"></i>&nbsp;Topic Filter';
+	} else  topicBtn.innerHTML = '<i class="bi bi-filter"></i>&nbsp;' + keyword;
 	
-	filterMapByMonth()
-	refreshMap();
+	filterMapByMonth();
+//	refreshMap();
 	
 }
 
@@ -542,6 +562,12 @@ function filterMapByMonth() {
 
 function changeCountry(cntry) {
 	filterCntry = cntry;
-	refreshMap();
+	alert(cntry);
+	if (cntry === 'all') {
+		cntryBtn.innerHTML = '<i class="bi bi-globe2"></i>&nbsp;Country Filter';
+	} else  cntryBtn.innerHTML = '<i class="bi bi-globe2"></i>&nbsp;' + cntry;
+	
+//	refreshMap();
+filterMapByMonth();
 }
 

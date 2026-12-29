@@ -133,7 +133,7 @@ var eventDB =
 				"location": "North East Greenland",
 				"country": "United States of America",
 				"description": "A United States Air Force Boeing B-52G-100-BW Stratofortress, serial number 58-0188,carrying four B28FI nuclear bombs, crashed near Thule Air Base. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut sapien ante, maximus eget lectus et, consectetur interdum velit. Morbi eget vehicula diam, in elementum nisl. Mauris lacus eros, commodo a elementum at, molestie ac tortor. Morbi fermentum, metus et consectetur.",
-				"keywords": "Nuclear weapons, Disaster",
+				"keywords": "Nuclear Weapons, Disaster",
 				"image": "B-52G.jpg",
 				"alt": "B-52G, similar to the one that crashed"
 			},
@@ -215,7 +215,7 @@ var eventDB =
 				"location": "Eastern Test Range, Atlantic Ocean",
 				"country": "United Kingdom",
 				"description": "The Royal Navy makes the first test firing of a Polaris nuclear ballistic missile, from the submarine HMS Resolution. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut sapien ante, maximus eget lectus et, consectetur interdum velit. Morbi eget vehicula diam, in elementum nisl. Mauris lacus eros, commodo a elementum at, molestie ac tortor. Morbi fermentum, metus et consectetur.",
-				"keywords": "Nuclear weapons",
+				"keywords": "Nuclear Weapons",
 				"image": "PolarisUK.jpg",
 				"alt": "British Polaris Missile at the Imperial War Museum in London",
 				"attr": "<a href='https://creativecommons.org/licenses/by-sa/4.0/' target='_blank'>CC BY-SA 4.0</a> Emőke Dénes, British Polaris Missile at the Imperial War Museum in London, England. <a href='https://commons.wikimedia.org/wiki/File:British_Polaris_Missile_-_Imperial_War_Museum_1.jpg' target='_blank'>Source</a>"
@@ -491,14 +491,50 @@ var eventDB =
 		{
 			"type": "Feature",
 			"properties": {
+				"title": "Coronation of the Sultan of Brunei",
+				"day": "01",
+				"month": "08",
+				"datetxt": "1st August",
+				"location": "The Lapau, Bandar Seri Begawan, Brunei",
+				"country": "Brunei",
+				"description": "Following the abdication of his father, Omar Ali Saifuddien III, on 4th October 1967, the 21 year old Hassanal Bolkiah Muiz'zaddin Wad'daulah returned to Brunei from England, where he was studying at the Royal Military Academy Sandhurst. The following day, the accession ceremony took place at the Istana Darul Hana. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut sapien ante, maximus eget lectus et, consectetur interdum velit. Morbi eget vehicula diam, in elementum nisl. Mauris lacus eros, commodo a elementum at, molestie ac tortor. Morbi fermentum, metus et consectetur.",
+				"keywords": "Royalty",
+				"image": "SultanBrunei.jpg",
+				"alt": "Coronation of Hassanal Bolkiah",
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [114.942881, 4.892436]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"title": "Sulawesi earthquake",
+				"day": "15",
+				"month": "08",
+				"datetxt": "15th August",
+				"location": "Makassar Strait, Central Sulawesi, Indonesia",
+				"country": "Indonesia",
+				"description": "At 6:14am on 15th August, a 7.4 Richter magnitude earthquake struck Indonesia, spawning a large tsunami. Approximately 200 people were killed and it sank the island of Tuguan. Lorem ipsum...",
+				"keywords": "Disaster",				
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [119.69, 0.06]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
 				"title": "France detonated its first thermonuclear bomb",
 				"day": "24",
 				"month": "08",
 				"datetxt": "24th August",
 				"location": "Fangataufa, Tuamotu Archipelago, French Polynesia",
-				"country": "French Polynesia",
+				"country": "France",
 				"description": "France conducted its first nuclear weapon test on 13th February 1960 in French Algeria, becoming the fourth country to test an atom bomb after the United States, the Soviet union and the United Kingdom. Over the next eight years the French conducted twenty-nine further tests of fission devices, with the last twelves of these taking place in French Polynesia, which the French government decided would be more suitable for testing the more powerful thermonuclear devices. The first of these hydrogen bomb tests, <i>Opération Canopus</i>, took place on 24th August 1968 over Fangataufa, an atoll in the Tuamotu Archipelago in French Polynesia. The three ton device was suspended below a large hydrogen balloon. The 2.6 megaton yield was the most of any French nuclear weapon test. With the successful detonation, France become the fifth thermonuclear power after the United States, the Societ Union, the United Kingdom and China.",
-				"keywords": "Nuclear weapons",
+				"keywords": "Nuclear Weapons",
 				"image": "Canopus.jpg",
 				"alt": "<i>Opération Canopus</i> mushroom cloud",
 			},
@@ -507,6 +543,25 @@ var eventDB =
 				"coordinates": [-138.643889, -22.227778]
 			}
 		},
+		{
+			"type": "Feature",
+			"properties": {
+				"title": "Coup d'état in the Republic of the Congo",
+				"day": "04",
+				"month": "09",
+				"datetxt": "4th September",
+				"location": "Brazzaville, Republic of the Congo",
+				"country": "Republic of the Congo",
+				"description": "On 15 August 1960, the Republic of the Congo achieved independence from France with Fulbert Youlou becoming its first President. Following the 1963 uprising  known as <i>Les Trois Glorieuses</i> (the Three Glorious Days) Alphonse Massamba-Débat became president. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut sapien ante, maximus eget lectus et, consectetur interdum velit. Morbi eget vehicula diam, in elementum nisl. Mauris lacus eros, commodo a elementum at, molestie ac tortor. Morbi fermentum, metus et consectetur.",
+				"keywords": "Coup d`état",
+				"image": "Massamba-Débat.jpg",
+				"alt": "Massamba-Débat meeting with Mao Zedong in 1964.",
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [15.280556, -4.265833]
+			}
+		},		
 		{
 			"type": "Feature",
 			"properties": {

@@ -5,7 +5,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="The 1968 Project is an interactive map of the key events of this tumultuous year">
-	
+	<meta name=“referrer” content=“strict-origin-when-cross-origin”>
 	
 	<!--Bootstrap-->
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
@@ -112,86 +112,102 @@
 	<!-- Logo -->
 	<div class="logo bg-white rounded p-2 m-3" style="--bs-bg-opacity: .9;">
 		<img src="./images/1968logo.png" width="200" class="img-fluid">  
+			
 	</div>
 	
-	
+
 	<!-- Responsive sidebar -->
-	
+
 		
-	<div class="fixed-top ms-0" style="width:325px">
+	<div class="d-flex fixed-top" style="width: 360px;">
 		<nav class="navbar navbar-expand-sm bg-transparent">
 				 
-				<button class="hamburger navbar-toggler border border-2 border-dark bg-light ms-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#leftnav" aria-controls="leftnav" aria-expanded="false" aria-label="Toggle navigation">
-					<span class="navbar-toggler-icon"></span>
-				</button>
+			<button class="navbar-toggler border border-2 border-dark bg-light" type="button" data-bs-toggle="offcanvas" data-bs-target="#leftnav" aria-controls="leftnav" aria-expanded="false" aria-label="Toggle navigation">
+			<span class="navbar-toggler-icon"></span>
+			</button>
 		</nav>
 		
-		<nav id="leftnav" class="flex-column d-flex flex-shrink-0 offcanvas-sm offcanvas-start ms-2">
-			<div class="offcanvas-header">
-				<button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#leftnav" aria-controls="leftnav" aria-label="Close"></button>
+		<aside class="offcanvas-lg offcanvas-start d-flex flex-column vh-100 p-3 bg-transparent" tabindex="-1" id="leftnav" aria-labelledby="leftnavLabel" style="width: 350px;">
+			<div class="offcanvas-header d-lg-none px-0 pt-0">
+					<button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#leftnav" aria-controls="leftnav" aria-label="Close"></button>
 			</div>
 			
 			
-			<div class="bg-white rounded mb-2 p-2" style="--bs-bg-opacity: .9;">
-				<div class="dropdown text-center mb-2">
-					<button id="topicBtn" class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-						Topic Filter
-					</button>
-					<ul class="dropdown-menu">
-						<li><a class="dropdown-item" href="#" onclick="changeKeyword('all');">All</a></li>
-						<li><a class="dropdown-item" href="#" onclick="changeKeyword('Coup d`état');">Coup d'état</a></li>
-						<li><a class="dropdown-item" href="#" onclick="changeKeyword('Court case');">Court case</a></li>
-						<li><a class="dropdown-item" href="#" onclick="changeKeyword('Law Enforcement');">Law Enforcement</a></li>
-						<li><a class="dropdown-item" href="#" onclick="changeKeyword('Disaster');">Disaster</a></li>
-						<li><a class="dropdown-item" href="#" onclick="changeKeyword('Election');">Election</a></li>
-						<li><a class="dropdown-item" href="#" onclick="changeKeyword('Independence');">Independence</a></li>
-						<li><a class="dropdown-item" href="#" onclick="changeKeyword('Music');">Music</a></li>
-						<li><a class="dropdown-item" href="#" onclick="changeKeyword('Nuclear weapons');">Nuclear weapons</a></li>
-						<li><a class="dropdown-item" href="#" onclick="changeKeyword('Politics');">Politics</a></li>
-						<li><a class="dropdown-item" href="#" onclick="changeKeyword('Prague Spring');">Prague Spring</a></li>
-						<li><a class="dropdown-item" href="#" onclick="changeKeyword('Protest');">Protest</a></li>
-						<li><a class="dropdown-item" href="#" onclick="changeKeyword('Religion');">Religion</a></li>
-						<li><a class="dropdown-item" href="#" onclick="changeKeyword('Sport');">Sport</a></li>
-						<li><a class="dropdown-item" href="#" onclick="changeKeyword('Strike');">Strike</a></li>
-						<li><a class="dropdown-item" href="#" onclick="changeKeyword('Technology');">Technology</a></li>
-						<li><a class="dropdown-item" href="#" onclick="changeKeyword('Unity');">Unity</a></li>
-						<li><a class="dropdown-item" href="#" onclick="changeKeyword('Vietnam War');">Vietnam War</a></li>
-						<li><a class="dropdown-item" href="#" onclick="changeKeyword('Warfare');">Warfare</a></li>
-						<li><a class="dropdown-item" href="#" onclick="changeKeyword('Women\'s Rights');">Women's Rights</a></li>
-					</ul>
-				</div>
-				
-				
-					<div class="dropdown text-center mb-2">
-					<button id="cntryBtn" class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-						Country Filter
-					</button>
-					<ul id="cntryDropDown" class="dropdown-menu">
-						<li><a class="dropdown-item" href="#" onclick="changeCntry('all');">All</a></li>
-					</ul>
-				</div>
-			
-				<form class="row" onsubmit="alert(searchtext.value);">
-					<div class="input-group input-group-sm m-auto w-75">
+			<!--  -->
+		<div class="bg-white rounded mb-2 p-2" style="--bs-bg-opacity: .9;">
+			<form class="row mb-2" onsubmit="alert(searchtext.value);">
+				<div class="input-group input-group-sm m-auto">
 					
-						<input id="searchtext" type="text" class="form-control" placeholder="Search" aria-label="Search" aria-describedby="basic-addon1">
-						<span class="input-group-text" id="basic-addon1" data-bs-toggle="tooltip" data-bs-placement="right" title="Basic Search">
-							<i class="bi bi-search" onclick="alert(searchtext.value);"></i>
-						</span>
-						<span class="input-group-text" id="basic-addon1" data-bs-toggle="tooltip" data-bs-placement="right" title="Advanced Search">
-							<i class="bi bi-sliders"  data-bs-toggle="modal" data-bs-target="#advSearch"></i>
-						</span>
-					</div>
-				</form>
+					<input id="searchtext" type="text" class="form-control" placeholder="Search" aria-label="Search" aria-describedby="basic-addon1">
+					<span class="input-group-text text-primary" id="basic-addon1" data-bs-toggle="tooltip" data-bs-placement="right" title="Basic Search">
+						<i class="bi bi-search" onclick="alert(searchtext.value);"></i>
+					</span>
+					<span class="input-group-text text-primary" id="basic-addon1" data-bs-toggle="tooltip" data-bs-placement="right" title="Advanced Search">
+						<i class="bi bi-sliders"  data-bs-toggle="modal" data-bs-target="#advSearch"></i>
+					</span>
+				</div>
+			</form>
+				
+				
+				
+			<div class="dropdown text-center mb-2">
+				<button id="topicBtn" class="btn btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+					<i class="bi bi-filter"></i>&nbsp;Topic Filter
+				</button>
+				<ul class="dropdown-menu">
+					<li><a class="dropdown-item" href="#" onclick="changeKeyword('all');">All</a></li>
+					<li><a class="dropdown-item" href="#" onclick="changeKeyword('Coup d`état');">Coup d'état</a></li>
+					<li><a class="dropdown-item" href="#" onclick="changeKeyword('Court case');">Court case</a></li>
+					<li><a class="dropdown-item" href="#" onclick="changeKeyword('Law Enforcement');">Law Enforcement</a></li>
+					<li><a class="dropdown-item" href="#" onclick="changeKeyword('Disaster');">Disaster</a></li>
+					<li><a class="dropdown-item" href="#" onclick="changeKeyword('Election');">Election</a></li>
+					<li><a class="dropdown-item" href="#" onclick="changeKeyword('Independence');">Independence</a></li>
+					<li><a class="dropdown-item" href="#" onclick="changeKeyword('Music');">Music</a></li>
+					<li><a class="dropdown-item" href="#" onclick="changeKeyword('Nuclear Weapons');">Nuclear Weapons</a></li>
+					<li><a class="dropdown-item" href="#" onclick="changeKeyword('Politics');">Politics</a></li>
+					<li><a class="dropdown-item" href="#" onclick="changeKeyword('Prague Spring');">Prague Spring</a></li>
+					<li><a class="dropdown-item" href="#" onclick="changeKeyword('Protest');">Protest</a></li>
+					<li><a class="dropdown-item" href="#" onclick="changeKeyword('Religion');">Religion</a></li>
+					<li><a class="dropdown-item" href="#" onclick="changeKeyword('Royalty');">Royalty</a></li>
+					<li><a class="dropdown-item" href="#" onclick="changeKeyword('Sport');">Sport</a></li>
+					<li><a class="dropdown-item" href="#" onclick="changeKeyword('Strike');">Strike</a></li>
+					<li><a class="dropdown-item" href="#" onclick="changeKeyword('Technology');">Technology</a></li>
+					<li><a class="dropdown-item" href="#" onclick="changeKeyword('Unity');">Unity</a></li>
+					<li><a class="dropdown-item" href="#" onclick="changeKeyword('Vietnam War');">Vietnam War</a></li>
+					<li><a class="dropdown-item" href="#" onclick="changeKeyword('Warfare');">Warfare</a></li>
+					<li><a class="dropdown-item" href="#" onclick="changeKeyword('Women\'s Rights');">Women's Rights</a></li>
+				</ul>
+			</div>
+				
+				
+			<div class="dropdown text-center mb-2">
+				<button id="cntryBtn" class="btn btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+					<i class="bi bi-globe2"></i>&nbsp;Country Filter
+				</button>
+				<ul id="cntryDropDown" class="dropdown-menu">
+					<li><a class="dropdown-item" href="#" onclick="changeCountry('all');">All</a></li>
+				</ul>
 			</div>
 			
+				
+				
+			<!-- </div>
 			
-			<div  class="calendar bg-white rounded mb-2 p-1"  id="calendar" style="--bs-bg-opacity: .9;">
+			
+			<div class="bg-white rounded mb-2 p-2" style="--bs-bg-opacity: .9;"> -->
+
+			<div class="text-center">
+				<button id="calBtn" class="btn btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#calendar" aria-expanded="false">
+					<i class="bi bi-calendar"></i>&nbsp;Date filter&nbsp;<i class="bi bi-chevron-double-down"></i>
+				</button>
+			</div>
+			
+			<div class="calendar collapse"  id="calendar">
 				<div class="row align-items-center justify-content-center text-center monthheader">
 					<div class="col">
 						<pre class="left" role="button" style="user-select:none;">◀</pre>
 					</div>
-					
+						
 					<div class="col monthselector align-items-center">
 						<p class="crntmonth">""</p>
 					</div>
@@ -209,21 +225,34 @@
 					<div>Sat</div>
 				</div>
 				<div class="days"></div>
-				<div class="form-check  form-switch ms-1">
-					<input class="form-check-input" type="checkbox" role="switch" id="fltmnthchk" name="fltmnthchk" onclick="filterMapByMonth()">
-					<label class="form-check-label" for="switchCheckDefault">Filter map by selected month</label>
-				</div>
-			</div>	
+					<div class="form-check  form-switch ms-1">
+						<input class="form-check-input" type="checkbox" role="switch" id="fltmnthchk" name="fltmnthchk" onclick="filterMapByMonth()">
+						<label class="form-check-label" for="switchCheckDefault">Filter map by selected month</label>
+					</div>
+				</div>	
 			
-			<div id="eventList" class="bg-white rounded p-1 overflow-auto" style="--bs-bg-opacity: .9;">
 			</div>
-			
+
+
+				
+			<div id="eventList" class="flex-grow-1 d-flex flex-column bg-white rounded p-1 overflow-auto mb-0" style="--bs-bg-opacity: .9;">
+			</div>
+		 
 		
-		</nav>
+		</aside>
+
+		
 
 	</div>	
 	
-	
+<!--  <main class="flex-grow-1 p-4 bg-light min-vh-100">
+ 
+    
+
+    <h1>Main Content Area</h1>
+    <p>Resize the browser window below 992px (<code>lg</code> breakpoint) to see the sidebar collapse into a mobile offcanvas drawer.</p>
+  </main>  -->
+</div>	
 	
 	
 </body>
@@ -246,6 +275,7 @@ let month = 0;
 function displayCalendar() {
 	const firstDay = new Date(year, month, 1);
 	const lastDay = new Date(year, month + 1, 0);
+	
 	const firstDayIndex = firstDay.getDay(); //4
 	const numberOfDays = lastDay.getDate(); //31
 
@@ -264,14 +294,16 @@ function displayCalendar() {
 
 	for (let i = 1; i <= numberOfDays; i++) {
 		let div = document.createElement("div");
-		let currentDate = new Date(year, month, i);
-	
+		let currentDate = new Date(Date.UTC(year, month, i));
+
 		div.dataset.date = currentDate.toDateString();
+		
 		dateId = currentDate.toISOString().split('T')[00];
 		
-		console.log(dateId);
+		
 		
 		div.id = dateId.substring(5, 12);
+		console.log(currentDate + " " + div.dataset.date + " " + dateId + " ");
 		div.innerHTML += i;
 
 		
@@ -378,10 +410,11 @@ function displaySelected() {
 		
 
 		let selDate = e.target.id.split("-");
-//		changeDate(selDate[0], selDate[1]);
 
 
+		
 		eventId = selDate[0] + "/" + selDate[1];
+
 		document.getElementById(eventId).scrollIntoView({
 		behavior: 'smooth'
 		}); 
