@@ -122,19 +122,20 @@
 	<div class="d-flex fixed-top" style="width: 360px;">
 		<nav class="navbar navbar-expand-md bg-transparent">
 				 
-			<button class="navbar-toggler border border-2 border-dark bg-light" type="button" data-bs-toggle="offcanvas" data-bs-target="#leftnav" aria-controls="leftnav" aria-expanded="false" aria-label="Toggle navigation">
+			<button class="navbar-toggler border border-2 border-dark bg-light ms-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#leftnav" aria-controls="leftnav" aria-expanded="false" aria-label="Toggle navigation">
 			<span class="navbar-toggler-icon"></span>
 			</button>
 		</nav>
 		
-		<aside class="offcanvas-md offcanvas-start d-flex flex-column vh-100 p-3 bg-transparent" tabindex="-1" id="leftnav" aria-labelledby="leftnavLabel" style="width: 350px;">
-			<div class="offcanvas-header d-lg-none px-0 pt-0">
-					<button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#leftnav" aria-controls="leftnav" aria-label="Close"></button>
-			</div>
+		<aside class="offcanvas-md offcanvas-start d-flex flex-column dvh-100 min-dvh-100 vh-100 p-3 bg-transparent border-0" tabindex="-1" id="leftnav" aria-labelledby="leftnavLabel" style="width: 350px;">
+			
 			
 			
 			<!--  -->
 		<div class="bg-white rounded mb-2 p-2" style="--bs-bg-opacity: .9;">
+			<div class="offcanvas-header d-lg-none px-0 pt-0">
+					<button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#leftnav" aria-controls="leftnav" aria-label="Close"></button>
+			</div>
 			<form class="row mb-2" onsubmit="alert(searchtext.value);">
 				<div class="input-group input-group-sm m-auto">
 					
