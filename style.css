@@ -3,7 +3,7 @@
     body, html {
 		overscroll-behavior-y: contain;
 		height: 100vh; /* fallback for older browsers */
-		height: 100dvh; /* tracks the visible viewport */
+		height: 100svh; /* tracks the visible viewport */
         width: 100%;
 
 	}
